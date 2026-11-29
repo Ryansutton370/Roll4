@@ -76,13 +76,12 @@ export class FakePartyStore {
   updatePlayer(
     id: string,
     changes: Partial<
-      Pick<
-        Player,
-        'name' | 'initiativeModifier' | 'ac' | 'maxHp' | 'notes' | 'initiativeAdvantage'
-      >
+      Pick<Player, 'name' | 'initiativeModifier' | 'ac' | 'maxHp' | 'notes' | 'initiativeAdvantage'>
     >,
   ): void {
-    this.playersSignal.update((players) => players.map((p) => (p.id === id ? { ...p, ...changes } : p)));
+    this.playersSignal.update((players) =>
+      players.map((p) => (p.id === id ? { ...p, ...changes } : p)),
+    );
   }
   deletePlayer(id: string): void {
     this.playersSignal.update((players) => players.filter((p) => p.id !== id));

@@ -454,14 +454,16 @@ describe('EncounterList generator explicit commit', () => {
     httpMock.verify();
   });
 
-  it('Browse Monster List\'s Add goes straight to the Encounter, not Candidates', async () => {
+  it("Browse Monster List's Add goes straight to the Encounter, not Candidates", async () => {
     await openBuilderAndFlushMonsterData();
 
-    (fixture.nativeElement.querySelector('app-monster-picker-table .picker-toggle') as HTMLElement)
-      .click();
+    (
+      fixture.nativeElement.querySelector('app-monster-picker-table .picker-toggle') as HTMLElement
+    ).click();
     fixture.detectChanges();
-    (fixture.nativeElement.querySelector('app-monster-picker-table .add-btn') as HTMLElement)
-      .click();
+    (
+      fixture.nativeElement.querySelector('app-monster-picker-table .add-btn') as HTMLElement
+    ).click();
     fixture.detectChanges();
     await fixture.whenStable();
 

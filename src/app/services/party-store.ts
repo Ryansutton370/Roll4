@@ -204,10 +204,7 @@ export class PartyStore {
   updatePlayer(
     id: string,
     changes: Partial<
-      Pick<
-        Player,
-        'name' | 'initiativeModifier' | 'ac' | 'maxHp' | 'notes' | 'initiativeAdvantage'
-      >
+      Pick<Player, 'name' | 'initiativeModifier' | 'ac' | 'maxHp' | 'notes' | 'initiativeAdvantage'>
     >,
   ): void {
     updateDoc(doc(firestore, 'players', id), changes).catch((err) =>
@@ -229,7 +226,9 @@ export class PartyStore {
     batch.delete(doc(firestore, 'players', id));
     this.partiesSignal()
       .filter((p) => p.playerIds.includes(id))
-      .forEach((p) => batch.update(doc(firestore, 'parties', p.id), { playerIds: arrayRemove(id) }));
+      .forEach((p) =>
+        batch.update(doc(firestore, 'parties', p.id), { playerIds: arrayRemove(id) }),
+      );
     batch.commit().catch((err) => console.error('Failed to delete player', err));
   }
 

@@ -24,11 +24,7 @@ describe('addPlayerIdToParty', () => {
   });
 
   it('does not duplicate an already-present membership', () => {
-    const result = addPlayerIdToParty(
-      [party({ playerIds: ['player-1'] })],
-      'party-a',
-      'player-1',
-    );
+    const result = addPlayerIdToParty([party({ playerIds: ['player-1'] })], 'party-a', 'player-1');
     expect(result).toEqual([party({ playerIds: ['player-1'] })]);
   });
 

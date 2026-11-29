@@ -64,7 +64,8 @@ export class EncounterGenerator {
     if (drafts.length === 0) return;
 
     const existingId = this.targetEncounterId();
-    const encounterId = existingId || this.encounterStore.createEncounter('Untitled Encounter', []).id;
+    const encounterId =
+      existingId || this.encounterStore.createEncounter('Untitled Encounter', []).id;
 
     for (const d of drafts) {
       this.encounterStore.addAdHocCombatant(encounterId, 'npc', combatantFieldsFromDraft(d));

@@ -171,7 +171,7 @@ describe('MonsterGeneratorPanel', () => {
     expect(toastService.messages().map((m) => m.text)).toContain('Added Goblin to Candidates');
   });
 
-  it('with showEncounterCommitActions, Browse Monster List\'s Add emits addOneToEncounter directly instead of staging a Candidate', () => {
+  it("with showEncounterCommitActions, Browse Monster List's Add emits addOneToEncounter directly instead of staging a Candidate", () => {
     fixture.componentRef.setInput('showEncounterCommitActions', true);
     fixture.componentRef.setInput('encounterName', 'Goblin Ambush');
     fixture.detectChanges();
@@ -191,7 +191,7 @@ describe('MonsterGeneratorPanel', () => {
     expect(fixture.nativeElement.querySelector('.candidates')).toBeFalsy();
   });
 
-  it('by default (EncounterList\'s usage), Browse Monster List renders before Generate Monsters', () => {
+  it("by default (EncounterList's usage), Browse Monster List renders before Generate Monsters", () => {
     const browse: HTMLElement = fixture.nativeElement.querySelector('.browse-section');
     const generate: HTMLElement = fixture.nativeElement.querySelector('.generate-section');
     expect(browse.compareDocumentPosition(generate) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(

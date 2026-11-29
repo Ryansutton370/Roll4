@@ -208,7 +208,7 @@ describe('CombatantBubble', () => {
     expect(emitted).toBe(5);
   });
 
-  it('the entry prompt\'s X cancels without submitting and returns to the normal Damage/Healing view', async () => {
+  it("the entry prompt's X cancels without submitting and returns to the normal Damage/Healing view", async () => {
     let emittedCount = 0;
     component.tempHpSubmit.subscribe(() => emittedCount++);
 

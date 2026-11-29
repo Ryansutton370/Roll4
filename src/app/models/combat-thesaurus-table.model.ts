@@ -7,13 +7,7 @@
  * exists or is needed (see TreasureTable's doc comment for that pattern,
  * which doesn't apply here).
  */
-export type CombatThesaurusIcon =
-  | 'blade'
-  | 'blunt'
-  | 'defense'
-  | 'impairment'
-  | 'magic'
-  | 'range';
+export type CombatThesaurusIcon = 'blade' | 'blunt' | 'defense' | 'impairment' | 'magic' | 'range';
 
 export interface CombatThesaurusTable {
   id: string;
