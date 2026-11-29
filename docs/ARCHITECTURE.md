@@ -6,7 +6,13 @@
   **standalone components** (no `NgModule` boilerplate) and the **Signals**
   reactivity model rather than older patterns like `NgRx` or heavy RxJS
   state stores.
-- **Vitest** for unit tests (already wired up by the Angular CLI template).
+- **Node 26** for development and CI (both workflows pin it with
+  `actions/setup-node`).
+- **Vitest** for unit tests (already wired up by the Angular CLI template),
+  run on every pull request. `src/test-setup.ts` (`setupFiles` in
+  angular.json) points `localStorage`/`sessionStorage` at jsdom's storage,
+  because Node 25+'s own Web Storage globals otherwise shadow them and
+  break every spec that touches storage.
 - **@angular/cdk** (`DragDropModule`) for the Hold Action placement drag
   gesture — the one place in the app that needs real drag-and-drop; see
   docs/ROADMAP.md's "Planned, not yet built" note on why this was deferred
