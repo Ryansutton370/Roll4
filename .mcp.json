@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "angular": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "ng",
+        "mcp",
+        "--read-only"
+      ],
+      "env": {}
+    }
+  }
+}
