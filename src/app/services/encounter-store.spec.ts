@@ -172,7 +172,12 @@ describe('compareByInitiative (pure logic)', () => {
 
 describe('reRollRound (pure logic)', () => {
   it('rerolls active combatants and sorts everyone, giving Removed combatants a null (N/A) total', () => {
-    const removed = combatant({ id: 'removed', removedFromCombat: true, lastRoll: 7, initiativeTotal: 7 });
+    const removed = combatant({
+      id: 'removed',
+      removedFromCombat: true,
+      lastRoll: 7,
+      initiativeTotal: 7,
+    });
     const a = combatant({ id: 'a', initiativeModifier: 0 });
     const b = combatant({ id: 'b', initiativeModifier: 0 });
 
@@ -323,7 +328,7 @@ describe('computeDisplayNames (pure logic)', () => {
     expect(displayNames.get('c')).toBe('Goblin C');
   });
 
-  it('groups case-insensitively and trims whitespace, but keeps each combatant\'s own casing in the suffixed name', () => {
+  it("groups case-insensitively and trims whitespace, but keeps each combatant's own casing in the suffixed name", () => {
     const combatants = [
       combatant({ id: 'a', name: 'Goblin' }),
       combatant({ id: 'b', name: 'goblin' }),
@@ -456,7 +461,9 @@ describe('EncounterStore', () => {
     }
     // Sorted descending (allowing ties).
     for (let i = 1; i < combatants.length; i++) {
-      expect(combatants[i - 1].initiativeTotal!).toBeGreaterThanOrEqual(combatants[i].initiativeTotal!);
+      expect(combatants[i - 1].initiativeTotal!).toBeGreaterThanOrEqual(
+        combatants[i].initiativeTotal!,
+      );
     }
   });
 
@@ -551,7 +558,11 @@ describe('EncounterStore', () => {
     service.rollInitiative(encounter.id);
     vi.restoreAllMocks();
 
-    expect(service.combatantsForEncounter(encounter.id).map((c) => c.name)).toEqual(['C', 'B', 'A']);
+    expect(service.combatantsForEncounter(encounter.id).map((c) => c.name)).toEqual([
+      'C',
+      'B',
+      'A',
+    ]);
 
     const [, b] = service.combatantsForEncounter(encounter.id); // 'B', not Active
     service.toggleRemoved(encounter.id, b.id);
@@ -688,7 +699,11 @@ describe('EncounterStore', () => {
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('B', 0));
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('C', 0));
       rollThreeDeterministic(encounter.id);
-      expect(service.combatantsForEncounter(encounter.id).map((c) => c.name)).toEqual(['C', 'B', 'A']);
+      expect(service.combatantsForEncounter(encounter.id).map((c) => c.name)).toEqual([
+        'C',
+        'B',
+        'A',
+      ]);
 
       const [c, , a] = service.combatantsForEncounter(encounter.id);
       service.reorderCombatant(encounter.id, a.id, 0); // drag A to the very top
@@ -720,20 +735,26 @@ describe('EncounterStore', () => {
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('B', 0));
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('C', 0));
       rollThreeDeterministic(encounter.id);
-      expect(service.combatantsForEncounter(encounter.id).map((c) => c.name)).toEqual(['C', 'B', 'A']);
+      expect(service.combatantsForEncounter(encounter.id).map((c) => c.name)).toEqual([
+        'C',
+        'B',
+        'A',
+      ]);
 
       const [c] = service.combatantsForEncounter(encounter.id);
       service.reorderCombatant(encounter.id, c.id, 2);
-      expect(service.combatantsForEncounter(encounter.id).map((cc) => cc.name)).toEqual(['B', 'A', 'C']);
+      expect(service.combatantsForEncounter(encounter.id).map((cc) => cc.name)).toEqual([
+        'B',
+        'A',
+        'C',
+      ]);
 
       // Initiative order above got fully scrambled by the roll + reorder —
       // creation order, what computeDisplayNames' "A"/"B" lettering
       // actually depends on, never moves.
-      expect(service.combatantsForEncounterInCreationOrder(encounter.id).map((cc) => cc.name)).toEqual([
-        'A',
-        'B',
-        'C',
-      ]);
+      expect(
+        service.combatantsForEncounterInCreationOrder(encounter.id).map((cc) => cc.name),
+      ).toEqual(['A', 'B', 'C']);
     });
 
     it('moves a combatant to a middle position, one below its new upper neighbor', () => {
@@ -993,7 +1014,10 @@ describe('EncounterStore', () => {
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.rollInitiative(encounter.id);
 
-      service.updateCombatantDetails(encounter.id, npc.id, { initiativeModifier: 10, name: 'Goblin Boss' });
+      service.updateCombatantDetails(encounter.id, npc.id, {
+        initiativeModifier: 10,
+        name: 'Goblin Boss',
+      });
 
       const updated = service.combatantsForEncounter(encounter.id).find((c) => c.id === npc.id)!;
       expect(updated.initiativeModifier).toBe(2); // unchanged
@@ -1002,7 +1026,13 @@ describe('EncounterStore', () => {
 
     it('reclamps currentHp into a lowered maxHp instead of resetting to full', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc',{ name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 30, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 30,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.adjustCurrentHp(encounter.id, npc.id, -25); // 30 -> 5
 
@@ -1017,7 +1047,13 @@ describe('EncounterStore', () => {
   describe('adjustCurrentHp', () => {
     it('applies a signed delta, clamped at 0', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc',{ name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
 
       service.adjustCurrentHp(encounter.id, npc.id, -100);
@@ -1027,7 +1063,13 @@ describe('EncounterStore', () => {
 
     it('clamps healing at maxHp', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc',{ name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.adjustCurrentHp(encounter.id, npc.id, -5); // 7 -> 2
 
@@ -1048,7 +1090,13 @@ describe('EncounterStore', () => {
 
     it('damage fully absorbed by Temp HP leaves real currentHp untouched', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.setTempHp(encounter.id, npc.id, 5);
 
@@ -1061,7 +1109,13 @@ describe('EncounterStore', () => {
 
     it('damage exceeding Temp HP wipes the pool and spills the remainder into real currentHp', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.setTempHp(encounter.id, npc.id, 5);
 
@@ -1074,7 +1128,13 @@ describe('EncounterStore', () => {
 
     it('healing never restores Temp HP, only real currentHp', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.adjustCurrentHp(encounter.id, npc.id, -5); // 7 -> 2
       service.setTempHp(encounter.id, npc.id, 5);
@@ -1100,7 +1160,13 @@ describe('EncounterStore', () => {
 
     it('is a no-op for a non-positive amount', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
 
       service.setTempHp(encounter.id, npc.id, 0);
@@ -1111,7 +1177,13 @@ describe('EncounterStore', () => {
 
     it('clearTempHp resets the pool to 0 immediately', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: null, maxHp: 7, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: null,
+        maxHp: 7,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
       service.setTempHp(encounter.id, npc.id, 5);
 
@@ -1134,7 +1206,13 @@ describe('EncounterStore', () => {
 
     it('is a no-op for a non-positive amount', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: 13, maxHp: null, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: 13,
+        maxHp: null,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
 
       service.setBonusAc(encounter.id, npc.id, 0);
@@ -1144,7 +1222,13 @@ describe('EncounterStore', () => {
 
     it('sets and clears a Bonus Armor amount', () => {
       const encounter = service.createEncounter('Goblin Ambush', []);
-      service.addAdHocCombatant(encounter.id, 'npc', { name: 'Goblin', initiativeModifier: 2, ac: 13, maxHp: null, notes: '' });
+      service.addAdHocCombatant(encounter.id, 'npc', {
+        name: 'Goblin',
+        initiativeModifier: 2,
+        ac: 13,
+        maxHp: null,
+        notes: '',
+      });
       const [npc] = service.combatantsForEncounter(encounter.id);
 
       service.setBonusAc(encounter.id, npc.id, 2);
@@ -1166,7 +1250,9 @@ describe('EncounterStore', () => {
       expect(service.combatantsForEncounter(encounter.id)[0].initiativeAdvantage).toBe('advantage');
 
       service.setInitiativeAdvantage(encounter.id, npc.id, 'disadvantage');
-      expect(service.combatantsForEncounter(encounter.id)[0].initiativeAdvantage).toBe('disadvantage');
+      expect(service.combatantsForEncounter(encounter.id)[0].initiativeAdvantage).toBe(
+        'disadvantage',
+      );
 
       service.setInitiativeAdvantage(encounter.id, npc.id, 'none');
       expect(service.combatantsForEncounter(encounter.id)[0].initiativeAdvantage).toBe('none');
@@ -1296,7 +1382,10 @@ describe('EncounterStore', () => {
 
     it("inherits a Player's persisted initiativeAdvantage onto the new Combatant", () => {
       const party = partyStore.createParty('Party A');
-      const player = partyStore.createPlayer({ ...pcFields('Aria', 3), initiativeAdvantage: 'advantage' });
+      const player = partyStore.createPlayer({
+        ...pcFields('Aria', 3),
+        initiativeAdvantage: 'advantage',
+      });
       partyStore.addPlayerToParty(party.id, player.id);
       const encounter = service.createEncounter('Goblin Ambush', []);
 
@@ -1307,13 +1396,18 @@ describe('EncounterStore', () => {
 
     it("inherits an Npc's persisted initiativeAdvantage onto the new Combatant", () => {
       const troop = npcStore.createTroop('Troop A');
-      const npcEntry = npcStore.createNpc({ ...npcFields('Goblin', 2), initiativeAdvantage: 'disadvantage' });
+      const npcEntry = npcStore.createNpc({
+        ...npcFields('Goblin', 2),
+        initiativeAdvantage: 'disadvantage',
+      });
       npcStore.addNpcToTroop(troop.id, npcEntry.id);
       const encounter = service.createEncounter('Goblin Ambush', []);
 
       service.addNpcCombatant(encounter.id, npcEntry.id);
 
-      expect(service.combatantsForEncounter(encounter.id)[0].initiativeAdvantage).toBe('disadvantage');
+      expect(service.combatantsForEncounter(encounter.id)[0].initiativeAdvantage).toBe(
+        'disadvantage',
+      );
     });
   });
 
@@ -1331,7 +1425,12 @@ describe('EncounterStore', () => {
       service.addAdHocCombatant(encounter.id, 'pc', pcFields('Guest Hero', 1));
 
       const [combatant] = service.combatantsForEncounter(encounter.id);
-      expect(combatant).toMatchObject({ type: 'pc', playerId: null, npcId: null, name: 'Guest Hero' });
+      expect(combatant).toMatchObject({
+        type: 'pc',
+        playerId: null,
+        npcId: null,
+        name: 'Guest Hero',
+      });
     });
   });
 
@@ -1388,7 +1487,9 @@ describe('EncounterStore', () => {
       vi.restoreAllMocks();
 
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('Late Arrival', 0), true);
-      const late = service.combatantsForEncounter(encounter.id).find((c) => c.name === 'Late Arrival')!;
+      const late = service
+        .combatantsForEncounter(encounter.id)
+        .find((c) => c.name === 'Late Arrival')!;
 
       // A natural roll of 20 would exceed High's total of 16, so it's capped to 15.
       vi.spyOn(Math, 'random').mockReturnValueOnce(0.95);
@@ -1414,7 +1515,9 @@ describe('EncounterStore', () => {
 
       const updated = service.getEncounter(encounter.id)!;
       expect(updated.round).toBe(2);
-      const late = service.combatantsForEncounter(encounter.id).find((c) => c.name === 'Late Arrival')!;
+      const late = service
+        .combatantsForEncounter(encounter.id)
+        .find((c) => c.name === 'Late Arrival')!;
       expect(late.readyToJoin).toBe(false);
       expect(late.initiativeTotal).not.toBeNull();
     });
@@ -1444,7 +1547,9 @@ describe('EncounterStore', () => {
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('High', 100));
       service.rollInitiative(encounter.id);
       service.addAdHocCombatant(encounter.id, 'npc', npcFields('Late Arrival', 0), true);
-      const late = service.combatantsForEncounter(encounter.id).find((c) => c.name === 'Late Arrival')!;
+      const late = service
+        .combatantsForEncounter(encounter.id)
+        .find((c) => c.name === 'Late Arrival')!;
       const before = service.combatantsForEncounter(encounter.id);
 
       service.reorderCombatant(encounter.id, late.id, 0);

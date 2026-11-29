@@ -248,7 +248,9 @@ describe('EncounterDetail turn shortcut keydown', () => {
   function activeCombatantId(): string | null {
     const encounter = encounterStore.getEncounter(encounterId);
     if (!encounter || encounter.activeCombatantIndex === null) return null;
-    return encounterStore.combatantsForEncounter(encounterId)[encounter.activeCombatantIndex]?.id ?? null;
+    return (
+      encounterStore.combatantsForEncounter(encounterId)[encounter.activeCombatantIndex]?.id ?? null
+    );
   }
 
   // Dispatched on the target itself (not on `document`) and left to bubble

@@ -5,8 +5,8 @@
      this" isn't obvious from the UI alone. -->
 <p class="roster-intro">
   Players are created here, in one shared roster. A
-  <a routerLink="/players/parties">Party</a> is a subset of this roster that
-  you assemble by checking Players into it — a Party is made of one or more Players, the same Player can belong to
+  <a routerLink="/players/parties">Party</a> is a subset of this roster that you assemble by
+  checking Players into it — a Party is made of one or more Players, the same Player can belong to
   more than one Party (e.g. if they play in two different campaigns).
 </p>
 
@@ -86,9 +86,8 @@
               <path d="M5 7.5 10 12.5 15 7.5" />
             </svg>
             <span class="sr-only"
-              >{{ isPlayerExpanded(player.id) ? 'Hide' : 'Show' }} details for {{
-                player.name
-              }}</span
+              >{{ isPlayerExpanded(player.id) ? 'Hide' : 'Show' }} details for
+              {{ player.name }}</span
             >
           </button>
           <!-- Each field is wrapped so it can carry its own label on
@@ -136,7 +135,11 @@
               (ngModelChange)="setPlayerNotes(player.id, $event)"
             />
           </div>
-          <button type="button" class="icon-btn danger" (click)="deletePlayer(player.id, player.name)">
+          <button
+            type="button"
+            class="icon-btn danger"
+            (click)="deletePlayer(player.id, player.name)"
+          >
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path
                 d="M7.5 2.5h5a1 1 0 0 1 1 1V5H17a.75.75 0 0 1 0 1.5h-.6l-.77 10.02A2 2 0 0 1 13.64 18.5H6.36a2 2 0 0 1-1.99-1.98L3.6 6.5H3a.75.75 0 0 1 0-1.5h3.5V3.5a1 1 0 0 1 1-1Zm-.5 3h6V4h-6v1.5Zm-1.4 1.5.75 9.87a.5.5 0 0 0 .5.46h7.28a.5.5 0 0 0 .5-.46L15.4 6H5.6Z"

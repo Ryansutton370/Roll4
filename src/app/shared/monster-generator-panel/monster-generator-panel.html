@@ -19,81 +19,81 @@
 <ng-template #generateSection>
   <section class="generate-section">
     <h3>Generate Monsters</h3>
-  @if (source() === '5e-srd') {
-    <p class="section-note">
-      Generates a candidate list whose total adjusted XP targets the chosen difficulty, using the
-      DMG's XP-threshold and encounter-multiplier tables.
-    </p>
-    <div class="generate-row">
-      <label>
-        Party Level
-        <input
-          type="number"
-          min="1"
-          max="20"
-          [ngModel]="partyLevel()"
-          (ngModelChange)="partyLevel.set($event)"
-        />
-      </label>
-      <label>
-        Party Size
-        <input
-          type="number"
-          min="1"
-          max="10"
-          [ngModel]="partySize()"
-          (ngModelChange)="partySize.set($event)"
-        />
-      </label>
-      <label>
-        Difficulty
-        <select [ngModel]="difficulty()" (ngModelChange)="difficulty.set($event)">
-          <option value="easy">Easy</option>
-          <option value="medium">Medium</option>
-          <option value="hard">Hard</option>
-          <option value="deadly">Deadly</option>
-        </select>
-      </label>
-      <button type="button" (click)="generate()">Generate</button>
-    </div>
-  } @else {
-    <p class="section-note">
-      Shadowdark has no XP-budget system to target — this draws randomly from monsters within the
-      Level range you set, the same spirit as an official random-encounter table.
-    </p>
-    <div class="generate-row">
-      <label>
-        Min Level
-        <input
-          type="number"
-          min="0"
-          max="30"
-          [ngModel]="minLevel()"
-          (ngModelChange)="minLevel.set($event)"
-        />
-      </label>
-      <label>
-        Max Level
-        <input
-          type="number"
-          min="0"
-          max="30"
-          [ngModel]="maxLevel()"
-          (ngModelChange)="maxLevel.set($event)"
-        />
-      </label>
-      <label>
-        Monster Count
-        <input
-          type="number"
-          min="1"
-          max="20"
-          [ngModel]="monsterCount()"
-          (ngModelChange)="monsterCount.set($event)"
-        />
-      </label>
-      <button type="button" (click)="generate()">Generate</button>
-    </div>
+    @if (source() === '5e-srd') {
+      <p class="section-note">
+        Generates a candidate list whose total adjusted XP targets the chosen difficulty, using the
+        DMG's XP-threshold and encounter-multiplier tables.
+      </p>
+      <div class="generate-row">
+        <label>
+          Party Level
+          <input
+            type="number"
+            min="1"
+            max="20"
+            [ngModel]="partyLevel()"
+            (ngModelChange)="partyLevel.set($event)"
+          />
+        </label>
+        <label>
+          Party Size
+          <input
+            type="number"
+            min="1"
+            max="10"
+            [ngModel]="partySize()"
+            (ngModelChange)="partySize.set($event)"
+          />
+        </label>
+        <label>
+          Difficulty
+          <select [ngModel]="difficulty()" (ngModelChange)="difficulty.set($event)">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="deadly">Deadly</option>
+          </select>
+        </label>
+        <button type="button" (click)="generate()">Generate</button>
+      </div>
+    } @else {
+      <p class="section-note">
+        Shadowdark has no XP-budget system to target — this draws randomly from monsters within the
+        Level range you set, the same spirit as an official random-encounter table.
+      </p>
+      <div class="generate-row">
+        <label>
+          Min Level
+          <input
+            type="number"
+            min="0"
+            max="30"
+            [ngModel]="minLevel()"
+            (ngModelChange)="minLevel.set($event)"
+          />
+        </label>
+        <label>
+          Max Level
+          <input
+            type="number"
+            min="0"
+            max="30"
+            [ngModel]="maxLevel()"
+            (ngModelChange)="maxLevel.set($event)"
+          />
+        </label>
+        <label>
+          Monster Count
+          <input
+            type="number"
+            min="1"
+            max="20"
+            [ngModel]="monsterCount()"
+            (ngModelChange)="monsterCount.set($event)"
+          />
+        </label>
+        <button type="button" (click)="generate()">Generate</button>
+      </div>
     }
   </section>
 </ng-template>

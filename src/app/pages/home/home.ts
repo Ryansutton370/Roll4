@@ -55,10 +55,13 @@ export class Home {
   protected readonly upcomingFeatures: UpcomingFeature[] = [
     {
       title: 'Player View',
-      description: 'Roll4 is primarily a GM-facing tool, but soon GMs will be able to share the Encounter view with their players so they can track it on their own devices, with or withouot "fog of war". Players will have the option to manage their own characters.',
-    },{
+      description:
+        'Roll4 is primarily a GM-facing tool, but soon GMs will be able to share the Encounter view with their players so they can track it on their own devices, with or withouot "fog of war". Players will have the option to manage their own characters.',
+    },
+    {
       title: 'More Content',
-      description: 'Quest hooks, dispositions, more magic items, treasure, and possibly support for other games altogether.',
+      description:
+        'Quest hooks, dispositions, more magic items, treasure, and possibly support for other games altogether.',
     },
     {
       title: 'User Profile Settings',
@@ -72,13 +75,12 @@ export class Home {
     },
     {
       title: 'Torch Timer',
-      description:
-        "Track torchlight in real time for Shadowdark, or by rounds.",
+      description: 'Track torchlight in real time for Shadowdark, or by rounds.',
     },
     {
       title: 'Spell List in Encounter View',
       description:
-        "View the Spell List without leaving the Encounter by using the More Options button",
+        'View the Spell List without leaving the Encounter by using the More Options button',
     },
   ];
 }

@@ -5,7 +5,10 @@ import { EncounterStore, computeDisplayNames } from '../../services/encounter-st
 import { NpcStore } from '../../services/npc-store';
 import { PartyStore } from '../../services/party-store';
 import { CombatantBubble } from '../../pages/encounter-detail/combatant-bubble';
-import { CombatantDetailsChanges, EditCombatantDialog } from '../edit-combatant-dialog/edit-combatant-dialog';
+import {
+  CombatantDetailsChanges,
+  EditCombatantDialog,
+} from '../edit-combatant-dialog/edit-combatant-dialog';
 import { MonsterStore } from '../../services/monster-store';
 import { MonsterStatBlockDialog } from '../monster-stat-block-dialog/monster-stat-block-dialog';
 import { NotesDialog } from '../notes-dialog/notes-dialog';

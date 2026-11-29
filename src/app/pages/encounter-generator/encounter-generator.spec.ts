@@ -101,7 +101,9 @@ describe('EncounterGenerator', () => {
     generateOneGoblin();
     const navigateSpy = vi.spyOn(router, 'navigate');
 
-    const addBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.add-encounter-row button');
+    const addBtn: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.add-encounter-row button',
+    );
     addBtn.click();
     fixture.detectChanges();
 
@@ -122,12 +124,16 @@ describe('EncounterGenerator', () => {
     generateOneGoblin();
     const navigateSpy = vi.spyOn(router, 'navigate');
 
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('.add-encounter-row select');
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector(
+      '.add-encounter-row select',
+    );
     select.value = existing.id;
     select.dispatchEvent(new Event('change'));
     fixture.detectChanges();
 
-    const addBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.add-encounter-row button');
+    const addBtn: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.add-encounter-row button',
+    );
     addBtn.click();
     fixture.detectChanges();
 
